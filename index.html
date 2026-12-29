@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habib Maulana — Communication &amp; AI Content Strategist</title>
+  <meta name="description" content="Portofolio Habib Maulana, mahasiswa Komunikasi Penyiaran Islam yang berfokus pada strategi konten digital, copywriting, dan efisiensi alur kerja AI." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#0D0D0F',
+            surface: '#141418',
+            line: '#26262B',
+            ivory: '#F3F2EE',
+            muted: '#9A9893',
+            gold: {
+              DEFAULT: '#D4AF7A',
+              soft: '#E2C799',
+              dim: 'rgba(212, 175, 122, 0.14)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Dasar visual obsidian hangat & halus */
+    body {
+      background-color: #0D0D0F;
+      color: #F3F2EE;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Cahaya ambient super tipis */
+    .ambient-glow {
+      background:
+        radial-gradient(640px circle at 82% 14%, rgba(212, 175, 122, 0.09), transparent 60%),
+        radial-gradient(520px circle at 12% 45%, rgba(255, 255, 255, 0.025), transparent 60%);
+    }
+
+    /* Progress bar baca di bagian paling atas */
+    #scrollProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.08s linear;
+    }
+
+    /* Penyesuaian tonal foto agar menyatu harmonis dengan tema gelap */
+    .portrait-photo {
+      filter: brightness(0.92) contrast(1.06) saturate(0.76);
+      transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .portrait-tilt-card:hover .portrait-photo,
+    .portrait-tilt-card.is-tapped .portrait-photo {
+      filter: brightness(0.99) contrast(1.05) saturate(0.88);
+    }
+
+    /* 3D Tilt wrapper */
+    .portrait-stage {
+      perspective: 1100px;
+    }
+    .portrait-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      will-change: transform;
+    }
+    .portrait-tilt-card.is-tapped {
+      border-color: rgba(212, 175, 122, 0.65);
+      box-shadow: 0 22px 60px rgba(212, 175, 122, 0.16), 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Animasi fade-in hero */
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-enter {
+      animation: fadeUpSoft 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-enter-delay {
+      opacity: 0;
+      animation: fadeUpSoft 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek spotlight hover mengikuti kursor pada kartu studi kasus */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 122, 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .spotlight-card:hover::before {
+        opacity: 1;
+      }
+      .spotlight-card:hover {
+        border-color: rgba(212, 175, 122, 0.42);
+        transform: translateY(-3px);
+      }
+      .spotlight-card:hover .card-arrow {
+        transform: translate(3px, -3px);
+        color: #D4AF7A;
+      }
+    }
+
+    /* Indikator geser untuk Tabs Skills */
+    .skill-tab-indicator {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Bar tingkat penguasaan yang teranimasi */
+    .skill-bar-fill {
+      width: 0%;
+      transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Indikator nav aktif di desktop */
+    .nav-link.active {
+      color: #D4AF7A;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #D4AF7A;
+      transform: translateX(-50%);
+    }
+
+    /* Indikator nav aktif di bottom bar HP */
+    .mobile-nav-link.active {
+      color: #D4AF7A;
+      background-color: rgba(212, 175, 122, 0.12);
+    }
+
+    /* Animasi modal (desktop center) & bottom sheet (mobile) */
+    .modal-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    .modal-dialog {
+      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 639px) {
+      .modal-dialog.is-closed {
+        transform: translateY(100%);
+      }
+    }
+    @media (min-width: 640px) {
+      .modal-dialog.is-closed {
+        transform: translateY(18px) scale(0.98);
+      }
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Seleksi teks */
+    ::selection {
+      background: rgba(212, 175, 122, 0.32);
+      color: #F4F4F5;
+    }
+
+    /* Menghormati preferensi reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-enter,
+      .hero-enter-delay,
+      .reveal,
+      .portrait-tilt-card,
+      .spotlight-card,
+      .skill-bar-fill,
+      .skill-tab-indicator,
+      .modal-dialog,
+      .modal-backdrop {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans bg-obsidian text-ivory ambient-glow overflow-x-hidden pb-24 md:pb-0">
+
+  <!-- ==================== PETUNJUK KUSTOMISASI ====================
+    1. Pastikan file foto "WhatsApp Image 2026-12-29 at 14.34.12.jpeg"
+       berada di folder yang sama dengan file portfolio.html (atau index.html).
+    2. Di live preview, gunakan tombol "Pilih / Preview Foto" di bawah bingkai
+       foto untuk langsung melihat foto asli Anda.
+    3. Ganti placeholder kontak berikut bila diperlukan:
+       - [Kota / Remote Indonesia]
+       - 6281234567890 (nomor WhatsApp tanpa +)
+       - emailanda@contoh.com
+       - https://linkedin.com/in/username-anda
+  ================================================================ -->
+
+  <!-- ==================== PROGRESS BAR BACA (ATAS) ==================== -->
+  <div class="fixed top-0 inset-x-0 z-50 h-[2px] bg-transparent pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-full bg-gradient-to-r from-gold/70 via-gold to-gold-soft shadow-[0_0_10px_rgba(212,175,122,0.65)]"></div>
+  </div>
+
+  <!-- ==================== 1. FLOATING TOP NAVBAR (DESKTOP & TABLET) ==================== -->
+  <header class="hidden md:block fixed top-0 inset-x-0 z-40 px-6 lg:px-8 pt-4">
+    <nav class="max-w-5xl mx-auto h-14 px-6 rounded-full bg-surface/80 backdrop-blur-md border border-line/90 flex items-center justify-between shadow-[0_10px_34px_rgba(0,0,0,0.4)]">
+      <!-- Kiri: Inisial & Nama -->
+      <a href="#profil" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-7 h-7 rounded-full border border-gold/50 bg-gold-dim text-gold font-serif italic text-sm flex items-center justify-center group-hover:bg-gold group-hover:text-obsidian transition-colors">
+          HM
+        </span>
+        <span class="text-sm font-medium tracking-wide text-ivory group-hover:text-gold transition-colors">
+          Habib Maulana
+        </span>
+      </a>
+
+      <!-- Tengah: Link Navigasi dengan Scroll Spy -->
+      <div class="flex items-center gap-8 text-xs font-medium text-muted">
+        <a href="#profil" data-spy="profil" class="nav-link relative hover:text-ivory transition-colors active">Profil</a>
+        <a href="#karya" data-spy="karya" class="nav-link relative hover:text-ivory transition-colors">Karya</a>
+        <a href="#skill" data-spy="skill" class="nav-link relative hover:text-ivory transition-colors">Skill</a>
+        <a href="#kontak" data-spy="kontak" class="nav-link relative hover:text-ivory transition-colors">Kontak</a>
+      </div>
+
+      <!-- Kanan: CTA -->
+      <a href="https://wa.me/6281234567890?text=Halo%20Habib%20Maulana%2C%20saya%20melihat%20portofolio%20Anda%20dari%20LinkedIn%20dan%20ingin%20berdiskusi." target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full bg-gold-dim border border-gold/40 text-gold text-xs font-medium hover:bg-gold hover:text-obsidian transition-all shrink-0">
+        Diskusi
+      </a>
+    </nav>
+  </header>
+
+  <!-- Header Ringkas Khusus HP -->
+  <div class="md:hidden px-4 pt-5 pb-2 max-w-5xl mx-auto flex items-center justify-between">
+    <a href="#profil" class="flex items-center gap-2.5">
+      <span class="w-7 h-7 rounded-full border border-gold/50 bg-gold-dim text-gold font-serif italic text-sm flex items-center justify-center">
+        HM
+      </span>
+      <span class="text-sm font-medium text-ivory">Habib Maulana</span>
+    </a>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-line text-[11px] text-muted">
+      <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+      Open to Work
+    </span>
+  </div>
+
+  <!-- ==================== BOTTOM FLOATING NAV (KHUSUS HP) ==================== -->
+  <nav aria-label="Navigasi seluler" class="md:hidden fixed bottom-4 inset-x-4 z-40">
+    <div class="max-w-sm mx-auto p-1.5 rounded-full bg-surface/90 backdrop-blur-xl border border-line/90 shadow-[0_14px_40px_rgba(0,0,0,0.65)] grid grid-cols-4 gap-1">
+      <a href="#profil" data-spy-mobile="profil" class="mobile-nav-link active flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-full text-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span class="text-[10px] font-medium">Profil</span>
+      </a>
+      <a href="#karya" data-spy-mobile="karya" class="mobile-nav-link flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-full text-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 01-1.125-1.125v-3.75zM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-8.25zM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-2.25z" />
+        </svg>
+        <span class="text-[10px] font-medium">Karya</span>
+      </a>
+      <a href="#skill" data-spy-mobile="skill" class="mobile-nav-link flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-full text-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+        </svg>
+        <span class="text-[10px] font-medium">Skill</span>
+      </a>
+      <a href="#kontak" data-spy-mobile="kontak" class="mobile-nav-link flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-full text-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        <span class="text-[10px] font-medium">Kontak</span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ==================== 2. HERO SECTION ASIMETRIS ==================== -->
+    <section id="profil" class="max-w-5xl mx-auto px-4 sm:px-8 pt-8 pb-16 md:pt-36 md:pb-24 scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-11 lg:gap-14 items-center">
+
+        <!-- Kiri: Teks Perkenalan -->
+        <div class="lg:col-span-7 hero-enter order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2.5 text-xs text-muted mb-6">
+            <span class="w-6 h-px bg-gold"></span>
+            <span class="tracking-wide">Komunikasi Penyiaran Islam &bull; AI Content</span>
+          </div>
+
+          <h1 class="text-[2.15rem] sm:text-[3.25rem] lg:text-[3.65rem] font-semibold leading-[1.13] tracking-tight text-ivory mb-5">
+            Merangkai pesan yang <span class="font-serif italic font-medium text-gold text-[1.12em]">jelas,</span> dipercepat oleh kecerdasan buatan.
+          </h1>
+
+          <p class="text-[15px] sm:text-base text-muted leading-[1.78] max-w-xl mb-8">
+            Saya mahasiswa Komunikasi Penyiaran Islam (Semester 5 menuju 6) di <strong class="text-ivory font-medium">[Kota / Remote Indonesia]</strong>. Membantu brand, kreator, dan UMKM menghasilkan konten yang rapi, persuasif, dan relevan dengan dukungan alur kerja AI yang efisien.
+          </p>
+
+          <!-- Tombol Aksi Utama + Salin Email Cepat -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#karya" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-gold-soft active:scale-[0.98] transition-all">
+              Lihat Karya
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button type="button" data-copy-email="emailanda@contoh.com" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-line bg-surface/80 text-ivory text-sm font-medium hover:border-gold/50 hover:text-gold active:scale-[0.98] transition-all">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              Salin Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Kanan: Bingkai Foto Profil Interaktif (3D Tilt Desktop + Tap Glow HP) -->
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-end hero-enter-delay order-1 lg:order-2">
+          <div class="portrait-stage w-full max-w-[290px] sm:max-w-[335px]">
+            <div id="portraitTiltCard" class="portrait-tilt-card relative aspect-[4/5] rounded-2xl overflow-hidden border border-line bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.58)] cursor-pointer select-none">
+              <img
+                id="portraitImg"
+                src="WhatsApp Image 2026-12-29 at 14.34.12.jpeg"
+                alt="Foto profil Habib Maulana"
+                class="portrait-photo w-full h-full object-cover object-top pointer-events-none"
+                onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+              />
+
+              <!-- Fallback elegan dengan monogram HM jika gambar belum ada di folder yang sama -->
+              <div id="portraitFallback" class="hidden absolute inset-0 bg-gradient-to-b from-surface via-[#18181D] to-obsidian flex flex-col items-center justify-center text-center p-6">
+                <div class="w-20 h-20 rounded-full border border-gold/50 bg-gold-dim flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(212,175,122,0.12)]">
+                  <span class="font-serif italic text-3xl text-gold">HM</span>
+                </div>
+                <span class="font-serif italic text-2xl text-ivory mb-1">Habib Maulana</span>
+                <span class="text-xs text-muted leading-relaxed">Letakkan foto di folder yang sama<br/>atau gunakan tombol di bawah</span>
+              </div>
+
+              <!-- Glare halus mengikuti kursor -->
+              <div id="portraitGlare" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" style="background: radial-gradient(300px circle at 50% 30%, rgba(212,175,122,0.18), transparent 65%);"></div>
+
+              <!-- Vignette lembut agar menyatu dengan latar #0D0D0F -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-95"></div>
+              <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5 rounded-2xl"></div>
+
+              <!-- Badge lokasi & status -->
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-obsidian/75 backdrop-blur-md border border-white/10">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+                  <span class="text-[11px] font-medium text-ivory/95 truncate">[Kota / Remote Indonesia]</span>
+                </div>
+                <span class="text-[10px] font-serif italic text-gold shrink-0">HM &bull; KPI</span>
+              </div>
+            </div>
+
+            <!-- Tombol Interaktif Pilih / Preview Foto (khusus live preview lokal) -->
+            <div class="mt-3 flex justify-center">
+              <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+              <button
+                type="button"
+                id="uploadPhotoBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface/80 border border-line text-[11px] font-medium text-muted hover:text-gold hover:border-gold/40 transition-all"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                Pilih / Preview Foto
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== STRIP NILAI TAMBAH ==================== -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-8 reveal">
+      <div class="grid grid-cols-1 md:grid-cols-3 border-y border-line py-8 gap-7 md:gap-0">
+        <div class="md:pr-8">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-gold mb-2">01 &bull; Strategi</p>
+          <h2 class="text-base font-semibold text-ivory mb-1">Komunikasi Terarah</h2>
+          <p class="text-sm text-muted leading-relaxed">Setiap konten dimulai dari tujuan dan karakter audiens, bukan sekadar mengikuti tren.</p>
+        </div>
+        <div class="md:px-8 md:border-l border-line">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-gold mb-2">02 &bull; Efisiensi</p>
+          <h2 class="text-base font-semibold text-ivory mb-1">Alur Kerja Berbantuan AI</h2>
+          <p class="text-sm text-muted leading-relaxed">Riset dan draf awal lebih cepat sehingga waktu difokuskan pada kurasi &amp; rasa bahasa.</p>
+        </div>
+        <div class="md:pl-8 md:border-l border-line">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-gold mb-2">03 &bull; Kolaborasi</p>
+          <h2 class="text-base font-semibold text-ivory mb-1">Siap Kerja Remote</h2>
+          <p class="text-sm text-muted leading-relaxed">Komunikasi jelas, terbuka pada masukan, dan terbiasa menyelesaikan target tepat waktu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. KARYA / STUDI KASUS INTERAKTIF ==================== -->
+    <section id="karya" class="max-w-5xl mx-auto px-4 sm:px-8 py-20 sm:py-28 scroll-mt-24 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-gold mb-3">Selected Works</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ivory">
+            Studi Kasus <span class="font-serif italic font-medium text-gold/95">Pilihan</span>
+          </h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="filterGroup" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori studi kasus">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-gold text-obsidian transition-all">
+            Semua
+          </button>
+          <button type="button" data-filter="konten" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-surface border border-line text-muted hover:text-ivory hover:border-gold/40 transition-all">
+            Konten &amp; Naskah
+          </button>
+          <button type="button" data-filter="strategi" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-surface border border-line text-muted hover:text-ivory hover:border-gold/40 transition-all">
+            Strategi &amp; AI
+          </button>
+          <button type="button" data-filter="riset" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-surface border border-line text-muted hover:text-ivory hover:border-gold/40 transition-all">
+            Riset Media
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Studi Kasus (Spotlight Hover + Modal/Bottom Sheet) -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Kartu diisi otomatis lewat JavaScript agar mudah di-filter dan dinavigasi -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. BAGIAN KEMAMPUAN (SKILLS) DENGAN TABS & BAR ==================== -->
+    <section id="skill" class="max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24 border-t border-line scroll-mt-24 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+        <!-- Kiri: Ringkasan Tentang Saya -->
+        <div class="lg:col-span-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold mb-3">Profil &amp; Keahlian</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ivory mb-5">
+            Kepekaan bahasa bertemu <span class="font-serif italic font-medium text-gold/95">kecepatan</span> AI.
+          </h2>
+          <p class="text-[15px] text-muted leading-[1.8] mb-5">
+            Sebagai mahasiswa <strong class="text-ivory font-medium">Komunikasi Penyiaran Islam (Semester 5 menuju 6)</strong>, saya terlatih menyusun naskah yang jernih, etis, dan tepat sasaran sesuai karakter audiens.
+          </p>
+          <p class="text-[15px] text-muted leading-[1.8]">
+            Saya memposisikan AI sebagai asisten riset dan akselerasi draf—keputusan akhir tetap mengutamakan ketelitian fakta dan suara yang natural.
+          </p>
+        </div>
+
+        <!-- Kanan: Tabs Interaktif + Animated Bars -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-surface border border-line p-5 sm:p-7">
+            <!-- Header Tabs dengan indikator geser -->
+            <div class="relative inline-flex p-1 rounded-full bg-obsidian border border-line mb-7 max-w-full">
+              <div id="skillTabIndicator" class="skill-tab-indicator absolute top-1 bottom-1 left-1 rounded-full bg-gold-dim border border-gold/40"></div>
+              <button type="button" data-skill-tab="komunikasi" class="skill-tab-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-gold transition-colors">
+                Komunikasi &amp; Konten
+              </button>
+              <button type="button" data-skill-tab="tools" class="skill-tab-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ivory transition-colors">
+                Tools &amp; AI
+              </button>
+            </div>
+
+            <!-- Konten Tab 1: Komunikasi & Konten -->
+            <div id="tab-komunikasi" class="skill-panel space-y-5">
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Copywriting &amp; Caption</span>
+                  <span class="text-xs text-gold font-medium">90%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="90"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Penulisan Naskah &amp; Hook Video</span>
+                  <span class="text-xs text-gold font-medium">88%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="88"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Riset &amp; Pemetaan Audiens</span>
+                  <span class="text-xs text-gold font-medium">84%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="84"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Audit Kejelasan &amp; Etika Pesan</span>
+                  <span class="text-xs text-gold font-medium">86%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="86"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Konten Tab 2: Tools & AI -->
+            <div id="tab-tools" class="skill-panel hidden space-y-5">
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Prompting &amp; Riset Berbantuan AI</span>
+                  <span class="text-xs text-gold font-medium">89%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="89"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Repurposing Video Pendek (CapCut)</span>
+                  <span class="text-xs text-gold font-medium">82%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="82"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Google Workspace &amp; Notion</span>
+                  <span class="text-xs text-gold font-medium">86%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="86"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-ivory">Micro-Web Statis (HTML / Tailwind)</span>
+                  <span class="text-xs text-gold font-medium">78%</span>
+                </div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden border border-line/70">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-gold/70 to-gold" data-level="78"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. CLOSING / KONTAK ==================== -->
+    <section id="kontak" class="max-w-5xl mx-auto px-4 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 scroll-mt-24 reveal">
+      <div class="relative rounded-3xl bg-surface border border-line px-6 py-14 sm:px-14 sm:py-20 text-center overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+        <p class="text-xs uppercase tracking-[0.2em] text-gold mb-4">Terbuka untuk Kolaborasi</p>
+        <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ivory max-w-2xl mx-auto leading-[1.15] mb-5">
+          Mari diskusikan kebutuhan <span class="font-serif italic font-medium text-gold/95">konten</span> Anda.
+        </h2>
+        <p class="text-sm sm:text-base text-muted max-w-lg mx-auto leading-relaxed mb-9">
+          Tersedia untuk proyek lepas, pengelolaan konten mingguan, maupun kerja sama <em>remote</em> dari [Kota / Remote Indonesia].
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://wa.me/6281234567890?text=Halo%20Habib%20Maulana%2C%20saya%20ingin%20berdiskusi%20tentang%20proyek%20konten." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-gold-soft active:scale-[0.98] transition-all">
+            WhatsApp
+          </a>
+          <button type="button" data-copy-email="emailanda@contoh.com" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-line text-ivory text-sm font-medium hover:border-gold/50 hover:text-gold active:scale-[0.98] transition-all">
+            Salin: emailanda@contoh.com
+          </button>
+          <a href="https://linkedin.com/in/username-anda" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-line text-ivory text-sm font-medium hover:border-gold/50 hover:text-gold active:scale-[0.98] transition-all">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-8 pb-8">
+    <div class="border-t border-line pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <span>&copy; <span id="yearNow"></span> Habib Maulana.</span>
+      <span>Refined Dark Editorial Gallery</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL / BOTTOM SHEET STUDI KASUS ==================== -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Dialog (Bottom Sheet di HP, Center Modal di Laptop) -->
+    <div id="modalDialog" class="modal-dialog is-closed relative w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl bg-[#131316]/95 backdrop-blur-xl border border-line shadow-[0_30px_90px_rgba(0,0,0,0.8)] opacity-0 overflow-hidden max-h-[88vh] flex flex-col">
+      <!-- Handle bar dekoratif khusus HP -->
+      <div class="sm:hidden flex justify-center pt-3 pb-1 shrink-0">
+        <span class="w-10 h-1 rounded-full bg-line"></span>
+      </div>
+
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 sm:px-8 py-4 sm:py-5 border-b border-line shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modalNum" class="font-serif italic text-2xl text-gold leading-none shrink-0"></span>
+          <span id="modalCategory" class="text-[11px] uppercase tracking-[0.16em] text-muted truncate"></span>
+        </div>
+        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full border border-line text-muted hover:text-ivory hover:border-gold/50 flex items-center justify-center transition-colors shrink-0" aria-label="Tutup detail studi kasus">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Konten: Masalah -> Proses -> Hasil -->
+      <div class="px-6 sm:px-8 py-6 overflow-y-auto space-y-5">
+        <h3 id="modalTitle" class="text-2xl sm:text-3xl font-semibold text-ivory leading-snug"></h3>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div class="p-4 sm:p-5 rounded-xl bg-obsidian/60 border border-line">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-gold mb-1.5">Masalah</p>
+            <p id="modalProblem" class="text-sm text-muted leading-relaxed"></p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-obsidian/80 border border-gold/25">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-gold mb-1.5">Proses &amp; Peran AI</p>
+            <p id="modalProcess" class="text-sm text-ivory/90 leading-relaxed"></p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-obsidian/60 border border-line">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-gold mb-2">Hasil</p>
+            <ul id="modalResults" class="space-y-2 text-sm text-muted"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer: Navigasi Sebelumnya / Berikutnya -->
+      <div class="px-6 sm:px-8 py-4 border-t border-line bg-obsidian/70 flex items-center justify-between gap-3 shrink-0">
+        <button id="prevProjectBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-line text-xs font-medium text-ivory hover:border-gold/50 hover:text-gold transition-colors">
+          &larr; Sebelumnya
+        </button>
+        <a href="https://wa.me/6281234567890?text=Halo%20Habib%20Maulana%2C%20saya%20baru%20melihat%20studi%20kasus%20di%20portofolio%20Anda." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex text-xs font-semibold text-gold hover:text-gold-soft transition-colors">
+          Diskusikan Proyek Serupa
+        </a>
+        <button id="nextProjectBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-line text-xs font-medium text-ivory hover:border-gold/50 hover:text-gold transition-colors">
+          Berikutnya &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3">
+    <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface/95 backdrop-blur-md border border-gold/50 text-ivory text-xs font-medium shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
+      <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+      <span id="toastText">Email berhasil disalin</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+  <script>
+    // Data Studi Kasus (sesuaikan teks dengan proyek nyata Anda)
+    const projects = [
+      {
+        num: '01',
+        category: 'konten',
+        categoryLabel: 'Konten & Naskah',
+        title: 'Repurposing Video Pendek & Hook',
+        summary: 'Mengubah rekaman panjang menjadi potongan Reels/TikTok dengan 3 detik pertama yang memikat.',
+        tags: ['Short-Form', 'Hook', 'Subtitle'],
+        problem: 'Rekaman podcast, kajian, dan siaran langsung berdurasi panjang sering memiliki insight berharga, tetapi penonton media sosial cepat melewati video jika pembukaannya terlalu lambat.',
+        process: 'AI membantu memetakan transkrip dan mengusulkan alternatif kalimat pembuka. Pemilihan sudut pandang, perapihan intonasi, dan keterbacaan subtitle tetap dikurasi secara manual agar terasa natural.',
+        results: [
+          'Kumpulan klip vertikal siap tayang untuk Reels, TikTok, dan Shorts',
+          '3 opsi kalimat hook pembuka per topik utama',
+          'Caption ringkas lengkap dengan satu ajakan bertindak (CTA)'
+        ]
+      },
+      {
+        num: '02',
+        category: 'konten',
+        categoryLabel: 'Konten & Naskah',
+        title: 'Copywriting & Audit Landing Page',
+        summary: 'Merapikan halaman penawaran agar lebih jelas, hangat, dan mudah dipindai dari layar HP.',
+        tags: ['Copywriting', 'Audit', 'CTA'],
+        problem: 'Banyak halaman profil UMKM dan penawaran jasa menggunakan paragraf panjang serta kalimat kaku sehingga pengunjung kesulitan menangkap manfaat utamanya dalam 10 detik pertama.',
+        process: 'Menggunakan AI untuk menguji variasi headline dan memangkas kalimat bertele-tele, dipadukan dengan etika komunikasi persuasif yang jujur tanpa klaim berlebihan.',
+        results: [
+          'Perbandingan before-after untuk bagian headline dan deskripsi inti',
+          'Struktur informasi yang lebih rapi di layar seluler',
+          'Draf pesan pembuka WhatsApp siap klik'
+        ]
+      },
+      {
+        num: '03',
+        category: 'strategi',
+        categoryLabel: 'Strategi & AI',
+        title: 'Workflow Konten Mingguan Berbantuan AI',
+        summary: 'Sistem ideasi hingga penjadwalan konten rutin agar produksi tetap konsisten.',
+        tags: ['AI Ops', 'Kalender', 'Efisiensi'],
+        problem: 'Tim kecil dan kreator sering berhenti memposting secara rutin karena kehabisan ide mingguan dan menghabiskan terlalu banyak waktu di tahap draf awal.',
+        process: 'Membangun alur kerja ringan dengan template prompt terstruktur untuk mengubah satu topik utama menjadi beberapa format konten tanpa kehilangan identitas brand.',
+        results: [
+          'Kalender konten siap pakai untuk 2–4 minggu',
+          'Pilar topik yang terhubung dengan pertanyaan audiens',
+          'Panduan prompt internal untuk mempercepat produksi'
+        ]
+      },
+      {
+        num: '04',
+        category: 'riset',
+        categoryLabel: 'Riset Media',
+        title: 'Pemetaan Audiens & Framing Pesan',
+        summary: 'Merangkum kebutuhan dan pola bahasa audiens agar komunikasi terasa lebih relevan.',
+        tags: ['Riset', 'Framing', 'Audiens'],
+        problem: 'Pesan kampanye sering tidak menghasilkan respons karena bahasa yang dipakai terlalu umum dan tidak menyentuh kekhawatiran nyata audiens sasaran.',
+        process: 'Mengelompokkan pertanyaan dan komentar publik dengan bantuan AI, lalu menganalisis framing bahasa yang paling tepat sesuai perspektif komunikasi.',
+        results: [
+          'Ringkasan persona audiens dan daftar pertanyaan utama',
+          'Rekomendasi nada bahasa (tone of voice) yang konsisten',
+          'Bank ide topik berbasis kebutuhan nyata pembaca'
+        ]
+      }
+    ];
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeFilter = 'all';
+    let currentFilteredIndices = projects.map((_, idx) => idx);
+    let currentProjectIndex = 0;
+
+    // 1. Tahun otomatis
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // 1b. Upload / Preview Foto Lokal menggunakan FileReader
+    const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+    const photoUploadInput = document.getElementById('photoUploadInput');
+    const portraitImg = document.getElementById('portraitImg');
+    const portraitFallback = document.getElementById('portraitFallback');
+
+    if (uploadPhotoBtn && photoUploadInput && portraitImg) {
+      uploadPhotoBtn.addEventListener('click', () => photoUploadInput.click());
+      photoUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          portraitImg.src = ev.target.result;
+          portraitImg.style.display = 'block';
+          if (portraitFallback) portraitFallback.classList.add('hidden');
+          showToast('Foto profil berhasil dimuat');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 2. Reading Progress Bar & Scroll Spy (Desktop & Mobile)
+    const progressBar = document.getElementById('scrollProgressBar');
+    const spySections = ['profil', 'karya', 'skill', 'kontak']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const desktopNavLinks = document.querySelectorAll('[data-spy]');
+    const mobileNavLinks = document.querySelectorAll('[data-spy-mobile]');
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${progress})`;
+      }
+
+      let currentId = 'profil';
+      const triggerPoint = scrollTop + window.innerHeight * 0.35;
+      spySections.forEach((sec) => {
+        if (sec.offsetTop <= triggerPoint) {
+          currentId = sec.id;
+        }
+      });
+
+      desktopNavLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.spy === currentId);
+      });
+      mobileNavLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.spyMobile === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    // 3. Efek 3D Tilt (Laptop) & Tap Glow (HP) pada Foto Profil
+    const tiltCard = document.getElementById('portraitTiltCard');
+    const glare = document.getElementById('portraitGlare');
+
+    if (tiltCard && !reducedMotion) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        if (window.matchMedia('(hover: none)').matches) return;
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotateY = (x - 0.5) * 10;
+        const rotateX = (0.5 - y) * 10;
+
+        tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+        glare.style.opacity = '1';
+        glare.style.background = `radial-gradient(320px circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(212,175,122,0.2), transparent 65%)`;
+      });
+
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        glare.style.opacity = '0';
+      });
+
+      tiltCard.addEventListener('click', () => {
+        tiltCard.classList.add('is-tapped');
+        setTimeout(() => tiltCard.classList.remove('is-tapped'), 520);
+      });
+    }
+
+    // 4. Tombol Salin Email + Toast Notification (menggunakan fallback execCommand agar aman di semua browser/iFrame)
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Disalin: ${text}`);
+      } catch (err) {
+        showToast('Gagal menyalin email');
+      } finally {
+        document.body.removeChild(temp);
+      }
+    }
+
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copyEmail));
+    });
+
+    // 5. Render & Filter Kartu Studi Kasus + Efek Spotlight Hover
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function attachSpotlight(card) {
+      if (reducedMotion) return;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    }
+
+    function renderProjects(filter) {
+      activeFilter = filter;
+      currentFilteredIndices = [];
+      projectsGrid.innerHTML = '';
+
+      projects.forEach((p, idx) => {
+        if (filter !== 'all' && p.category !== filter) return;
+        currentFilteredIndices.push(idx);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'spotlight-card text-left w-full p-6 sm:p-7 rounded-2xl bg-surface border border-line flex flex-col justify-between gap-6 focus:outline-none focus:ring-1 focus:ring-gold/60';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-3">
+                <span class="font-serif italic text-3xl text-gold/90 leading-none">${p.num}</span>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-muted">${p.categoryLabel}</span>
+              </div>
+              <svg class="card-arrow w-4 h-4 text-muted transition-all duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-ivory mb-2 leading-snug">${p.title}</h3>
+            <p class="text-sm text-muted leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${p.tags.map((t) => `<span class="text-[11px] px-2.5 py-1 rounded-full bg-obsidian border border-line text-muted">${t}</span>`).join('')}
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(idx));
+        attachSpotlight(card);
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? 'filter-btn px-4 py-2 rounded-full text-xs font-medium bg-gold text-obsidian transition-all'
+            : 'filter-btn px-4 py-2 rounded-full text-xs font-medium bg-surface border border-line text-muted hover:text-ivory hover:border-gold/40 transition-all';
+        });
+        renderProjects(chosen);
+      });
+    });
+
+    renderProjects('all');
+
+    // 6. Modal / Bottom Sheet Detail Studi Kasus
+    const modal = document.getElementById('caseModal');
+    const backdrop = document.getElementById('modalBackdrop');
+    const dialog = document.getElementById('modalDialog');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const prevProjectBtn = document.getElementById('prevProjectBtn');
+    const nextProjectBtn = document.getElementById('nextProjectBtn');
+
+    function fillModal(idx) {
+      currentProjectIndex = idx;
+      const p = projects[idx];
+      document.getElementById('modalNum').textContent = p.num;
+      document.getElementById('modalCategory').textContent = p.categoryLabel;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalProblem').textContent = p.problem;
+      document.getElementById('modalProcess').textContent = p.process;
+
+      const list = document.getElementById('modalResults');
+      list.innerHTML = '';
+      p.results.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span><span>${item}</span>`;
+        list.appendChild(li);
+      });
+    }
+
+    function openModal(idx) {
+      fillModal(idx);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        dialog.classList.remove('opacity-0', 'is-closed');
+      });
+    }
+
+    function closeModal() {
+      backdrop.classList.add('opacity-0');
+      dialog.classList.add('opacity-0', 'is-closed');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 280);
+    }
+
+    function navigateProject(direction) {
+      if (!currentFilteredIndices.length) return;
+      const pos = currentFilteredIndices.indexOf(currentProjectIndex);
+      const nextPos = (pos + direction + currentFilteredIndices.length) % currentFilteredIndices.length;
+      fillModal(currentFilteredIndices[nextPos]);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    prevProjectBtn.addEventListener('click', () => navigateProject(-1));
+    nextProjectBtn.addEventListener('click', () => navigateProject(1));
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') navigateProject(-1);
+      if (e.key === 'ArrowRight') navigateProject(1);
+    });
+
+    // 7. Tabs Kemampuan (Skills) dengan Indikator Geser & Animated Bars
+    const skillTabBtns = document.querySelectorAll('.skill-tab-btn');
+    const skillIndicator = document.getElementById('skillTabIndicator');
+    const skillPanels = {
+      komunikasi: document.getElementById('tab-komunikasi'),
+      tools: document.getElementById('tab-tools'),
+    };
+    let skillsSectionVisible = false;
+
+    function moveSkillIndicator(activeBtn) {
+      skillIndicator.style.width = `${activeBtn.offsetWidth}px`;
+      skillIndicator.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+    }
+
+    function animateBarsInPanel(panel) {
+      panel.querySelectorAll('.skill-bar-fill').forEach((bar) => {
+        bar.style.width = '0%';
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            bar.style.width = `${bar.dataset.level}%`;
+          }, 50);
+        });
+      });
+    }
+
+    function switchSkillTab(tabKey) {
+      skillTabBtns.forEach((btn) => {
+        const isActive = btn.dataset.skillTab === tabKey;
+        btn.classList.toggle('text-gold', isActive);
+        btn.classList.toggle('text-muted', !isActive);
+        if (isActive) moveSkillIndicator(btn);
+      });
+
+      Object.entries(skillPanels).forEach(([key, panel]) => {
+        const show = key === tabKey;
+        panel.classList.toggle('hidden', !show);
+        if (show && skillsSectionVisible) {
+          animateBarsInPanel(panel);
+        }
+      });
+    }
+
+    skillTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => switchSkillTab(btn.dataset.skillTab));
+    });
+
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector('.skill-tab-btn.text-gold');
+      if (activeBtn) moveSkillIndicator(activeBtn);
+    });
+
+    // Inisialisasi posisi indikator tab pertama
+    window.addEventListener('load', () => {
+      const activeBtn = document.querySelector('.skill-tab-btn.text-gold');
+      if (activeBtn) moveSkillIndicator(activeBtn);
+    });
+
+    // 8. IntersectionObserver untuk Scroll Reveal & Animasi Bar Skill
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+
+        if (entry.target.id === 'skill' && !skillsSectionVisible) {
+          skillsSectionVisible = true;
+          const visiblePanel = document.querySelector('.skill-panel:not(.hidden)');
+          if (visiblePanel) animateBarsInPanel(visiblePanel);
+        }
+
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
